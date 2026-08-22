@@ -14,12 +14,24 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+
+    const subject = form.tour ? `Trip inquiry: ${form.tour}` : 'New trip inquiry'
+    const body = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone || 'Not provided'}`,
+      `Tour: ${form.tour || 'Custom itinerary'}`,
+      '',
+      'Message:',
+      form.message,
+    ].join('\n')
+
+    window.location.href = `mailto:hello@ceylontrails.lk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSubmitted(true)
   }
 
   return (
     <main className="min-h-screen">
-      {/* Hero */}
       <section className="relative py-24 bg-slate-900 overflow-hidden">
         <div className="absolute inset-0 hero-overlay z-10" />
         <div className="absolute inset-0 bg-cover bg-center opacity-30"
@@ -33,8 +45,6 @@ export default function ContactPage() {
 
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-5 gap-14">
-
-          {/* Contact Info */}
           <div className="md:col-span-2">
             <h2 className="text-2xl font-bold text-slate-800 mb-8" style={{ fontFamily: 'Playfair Display, serif' }}>Let's Plan Together</h2>
             <div className="space-y-6">
@@ -56,14 +66,13 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Form */}
           <div className="md:col-span-3">
             {submitted ? (
               <div className="h-full flex items-center justify-center">
                 <div className="text-center py-16">
                   <div className="text-7xl mb-6">✅</div>
                   <h3 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Playfair Display, serif' }}>Message Sent!</h3>
-                  <p className="text-slate-500 mt-3 max-w-sm mx-auto">Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+                  <p className="text-slate-500 mt-3 max-w-sm mx-auto">Thank you for reaching out. Your email app should open to send the inquiry, and our team will get back to you within 24 hours.</p>
                   <button onClick={() => { setSubmitted(false); setForm({ name: '', email: '', phone: '', tour: '', message: '' }) }}
                     className="mt-8 text-emerald-600 font-medium text-sm hover:underline">
                     Send another message
